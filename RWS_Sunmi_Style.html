@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RWS - Real World Signature | SUNMI Business Proposal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.03"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="white" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 20px 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff6b35;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ffffff, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.6em;
+            color: #cccccc;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff6b35, #ff8c42);
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: #111111;
+            padding: 100px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 60px;
+            text-align: center;
+        }
+
+        .stat-item {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.1s; }
+        .stat-item:nth-child(2) { animation-delay: 0.2s; }
+        .stat-item:nth-child(3) { animation-delay: 0.3s; }
+        .stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: 700;
+            color: #ff6b35;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            color: #cccccc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Value Proposition */
+        .value-section {
+            background: #0a0a0a;
+            padding: 120px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3em;
+            color: #888888;
+            margin-bottom: 80px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+            align-items: center;
+        }
+
+        .value-content h3 {
+            font-size: 2.2em;
+            color: #ff6b35;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .value-content p {
+            font-size: 1.2em;
+            color: #cccccc;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .value-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .value-features li {
+            font-size: 1.1em;
+            color: #ffffff;
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .value-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .value-visual {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            border: 1px solid #333333;
+        }
+
+        .trust-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .trust-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .trust-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ff6b35;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff6b35, #ff8c42);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px auto;
+            font-size: 1.8em;
+        }
+
+        .step-title {
+            font-size: 1.1em;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Investment Section */
+        .investment-section {
+            background: #111111;
+            padding: 120px 0;
+        }
+
+        .investment-table {
+            background: #1a1a1a;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #333333;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .investment-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .investment-table th {
+            background: linear-gradient(45deg, #ff6b35, #ff8c42);
+            color: white;
+            padding: 25px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .investment-table td {
+            padding: 25px;
+            border-bottom: 1px solid #333333;
+            color: #cccccc;
+            font-size: 1.1em;
+        }
+
+        .investment-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .investment-table .phase {
+            color: #ff6b35;
+            font-weight: 700;
+        }
+
+        .investment-table .amount {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+
+        .total-row {
+            background: #2a2a2a;
+        }
+
+        .total-row td {
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 1.2em;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            background: #0a0a0a;
+            padding: 120px 0;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 60px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #ff6b35, #ff8c42);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #333333;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -15px;
+            width: 0;
+            height: 0;
+            border: 15px solid transparent;
+            border-left-color: #1a1a1a;
+            transform: translateY(-50%);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -15px;
+            width: 0;
+            height: 0;
+            border: 15px solid transparent;
+            border-right-color: #1a1a1a;
+            transform: translateY(-50%);
+        }
+
+        .timeline-phase {
+            color: #ff6b35;
+            font-size: 1.1em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            color: #ffffff;
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .timeline-desc {
+            color: #cccccc;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .timeline-point {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: #ff6b35;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            border: 4px solid #0a0a0a;
+            z-index: 10;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #ff6b35, #ff8c42);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 3em;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.3em;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #ffffff;
+            color: #ff6b35;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 18px 40px;
+            border: 2px solid white;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #ff6b35;
+        }
+
+        /* Footer */
+        .footer {
+            background: #000000;
+            padding: 60px 0 40px 0;
+            border-top: 1px solid #333333;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            color: #ff6b35;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-section p, .footer-section li {
+            color: #cccccc;
+            font-size: 1em;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #333333;
+            color: #666666;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+            
+            .value-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                flex-direction: column !important;
+                align-items: flex-start;
+                padding-left: 80px;
+            }
+            
+            .timeline-content {
+                width: 100%;
+            }
+            
+            .timeline-point {
+                left: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3em;
+            }
+            
+            .section-title {
+                font-size: 2.2em;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+            
+            .nav-content {
+                padding: 0 20px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="logo">SUNMI × RWS</div>
+            <div class="nav-links">
+                <a href="#overview">Overview</a>
+                <a href="#solution">Solution</a>
+                <a href="#investment">Investment</a>
+                <a href="#timeline">Timeline</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="header">
+        <div class="hero">
+            <h1>RWS</h1>
+            <p class="subtitle">Real World Signature - 全球首个POS硬件信任层RWA融资平台</p>
+            <p style="font-size: 1.2em; color: #888888; margin-bottom: 40px;">
+                通过商米4000万+设备的硬件底层数字签名能力，为中小商户经营数据提供不可篡改的可信背书，实现基于真实经营数据的RWA资产发行与融资。
+            </p>
+            <a href="#investment" class="cta-button">查看投资方案</a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section" id="overview">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">$5.2万亿</span>
+                    <span class="stat-label">全球中小企业融资缺口</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">4000万+</span>
+                    <span class="stat-label">商米POS设备部署</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">$189亿+</span>
+                    <span class="stat-label">现有链上私人信贷市场</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">0</span>
+                    <span class="stat-label">硬件级RWA竞争对手</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition -->
+    <section class="value-section" id="solution">
+        <div class="container">
+            <h2 class="section-title">硬件级信任锚创新</h2>
+            <p class="section-subtitle">全球唯一的POS硬件数字签名RWA解决方案</p>
+            
+            <div class="value-grid">
+                <div class="value-content">
+                    <h3>技术创新突破</h3>
+                    <p>基于商米硬件底层数字签名的不可篡改信任机制，为传统金融风控提供革命性的数据可信度保障。</p>
+                    <ul class="value-features">
+                        <li>硬件级数字签名，软件无法伪造</li>
+                        <li>实时交易数据流，新鲜度最高</li>
+                        <li>多维度验证：金额、频次、时段、设备ID</li>
+                        <li>4000万设备规模化部署优势</li>
+                    </ul>
+                </div>
+                <div class="value-visual">
+                    <div class="trust-flow">
+                        <div class="trust-step">
+                            <div class="step-icon">🏪</div>
+                            <div class="step-title">商户POS交易</div>
+                        </div>
+                        <div class="trust-step">
+                            <div class="step-icon">🔒</div>
+                            <div class="step-title">硬件数字签名</div>
+                        </div>
+                        <div class="trust-step">
+                            <div class="step-icon">⛓️</div>
+                            <div class="step-title">链上不可篡改</div>
+                        </div>
+                        <div class="trust-step">
+                            <div class="step-icon">🏦</div>
+                            <div class="step-title">银行投资者信任</div>
+                        </div>
+                    </div>
+                    <p style="color: #cccccc; margin-top: 20px;">
+                        从真实经营到可信融资的完整技术链路
+                    </p>
+                </div>
+            </div>
+
+            <div style="margin-top: 80px;">
+                <h3 style="color: #ff6b35; font-size: 2.2em; margin-bottom: 40px; text-align: center;">对商米的战略价值</h3>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;">
+                    <div style="background: #1a1a1a; padding: 30px; border-radius: 15px; text-align: center; border: 1px solid #333;">
+                        <div style="font-size: 2em; margin-bottom: 15px;">💼</div>
+                        <h4 style="color: #ffffff; margin-bottom: 10px;">上市叙事升级</h4>
+                        <p style="color: #cccccc;">从"硬件厂商"到"金融科技"的完美转型</p>
+                    </div>
+                    <div style="background: #1a1a1a; padding: 30px; border-radius: 15px; text-align: center; border: 1px solid #333;">
+                        <div style="font-size: 2em; margin-bottom: 15px;">📈</div>
+                        <h4 style="color: #ffffff; margin-bottom: 10px;">估值提升</h4>
+                        <p style="color: #cccccc;">全球首个硬件级RWA案例的技术领先性</p>
+                    </div>
+                    <div style="background: #1a1a1a; padding: 30px; border-radius: 15px; text-align: center; border: 1px solid #333;">
+                        <div style="font-size: 2em; margin-bottom: 15px;">🏆</div>
+                        <h4 style="color: #ffffff; margin-bottom: 10px;">护城河建立</h4>
+                        <p style="color: #cccccc;">4000万设备+签名技术的独特优势</p>
+                    </div>
+                    <div style="background: #1a1a1a; padding: 30px; border-radius: 15px; text-align: center; border: 1px solid #333;">
+                        <div style="font-size: 2em; margin-bottom: 15px;">💵</div>
+                        <h4 style="color: #ffffff; margin-bottom: 10px;">新收入模式</h4>
+                        <p style="color: #cccccc;">数据服务、生态分成、设备增值</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Section -->
+    <section class="investment-section" id="investment">
+        <div class="container">
+            <h2 class="section-title">投资与回报</h2>
+            <p class="section-subtitle">SGD 417,000 投资，3个月完整RWA生态</p>
+            
+            <div class="investment-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>阶段</th>
+                            <th>投资金额</th>
+                            <th>周期</th>
+                            <th>核心交付</th>
+                            <th>成功标准</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="phase">Phase 1</td>
+                            <td class="amount">SGD 86,000</td>
+                            <td>8周</td>
+                            <td>数据价值验证 + 可信报告系统</td>
+                            <td>ANext银行确认 + 商户获得贷款</td>
+                        </tr>
+                        <tr>
+                            <td class="phase">Phase 2</td>
+                            <td class="amount">SGD 331,000</td>
+                            <td>4周</td>
+                            <td>首笔RWA发行 + 完整案例</td>
+                            <td>商户收到融资款 + 全流程合规</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>总计</strong></td>
+                            <td class="amount">SGD 417,000</td>
+                            <td><strong>3个月</strong></td>
+                            <td><strong>完整硬件级RWA生态</strong></td>
+                            <td><strong>上市叙事 + 商业化基础</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 60px; text-align: center;">
+                <h3 style="color: #ff6b35; font-size: 2em; margin-bottom: 20px;">分批投资，风险可控</h3>
+                <p style="color: #cccccc; font-size: 1.2em; margin-bottom: 40px;">
+                    第一批SGD 86,000验证概念，Phase 1成功后再投入第二批SGD 331,000
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 800px; margin: 0 auto;">
+                    <div style="background: #1a1a1a; padding: 30px; border-radius: 15px; border: 1px solid #333;">
+                        <h4 style="color: #ffffff; margin-bottom: 15px;">短期回报 (6个月)</h4>
+                        <ul style="color: #cccccc; text-align: left;">
+                            <li>上市叙事支撑</li>
+                            <li>媒体技术领先性</li>
+                            <li>行业标准建立</li>
+                        </ul>
+                    </div>
+                    <div style="background: #1a1a1a; padding: 30px; border-radius: 15px; border: 1px solid #333;">
+                        <h4 style="color: #ffffff; margin-bottom: 15px;">中期回报 (1-2年)</h4>
+                        <ul style="color: #cccccc; text-align: left;">
+                            <li>数据服务年收入$10-50M</li>
+                            <li>POS设备附加值提升</li>
+                            <li>三方生态平台分成</li>
+                        </ul>
+                    </div>
+                    <div style="background: #1a1a1a; padding: 30px; border-radius: 15px; border: 1px solid #333;">
+                        <h4 style="color: #ffffff; margin-bottom: 15px;">长期价值 (3-5年)</h4>
+                        <ul style="color: #cccccc; text-align: left;">
+                            <li>全球市场规模化复制</li>
+                            <li>4000万设备数据资产化</li>
+                            <li>中小企业融资基础设施</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <h2 class="section-title">执行时间线</h2>
+            <p class="section-subtitle">12周完整实施路径，每步独立交付</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Phase 0</div>
+                        <div class="timeline-title">技术可行性验证</div>
+                        <div class="timeline-desc">
+                            确认商米硬件数字签名SDK可用性，明确签名机制、数据格式、密钥类型。关键Go/No-Go决策点。
+                        </div>
+                        <div style="color: #ff6b35; font-weight: 600;">Week 1-2 | SGD 14,000</div>
+                    </div>
+                    <div class="timeline-point"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Phase 1</div>
+                        <div class="timeline-title">数据价值验证</div>
+                        <div class="timeline-desc">
+                            新加坡餐饮连锁试点(4家门店)，可信经营报告系统上线，ANext银行确认硬件签名数据价值。
+                        </div>
+                        <div style="color: #ff6b35; font-weight: 600;">Week 3-8 | SGD 72,000</div>
+                    </div>
+                    <div class="timeline-point"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Phase 2</div>
+                        <div class="timeline-title">RWA资产发行</div>
+                        <div class="timeline-desc">
+                            链上存证系统部署，通过新加坡持牌方完成首笔RWA资产发行，商户实际收到融资款项。
+                        </div>
+                        <div style="color: #ff6b35; font-weight: 600;">Week 9-12 | SGD 331,000</div>
+                    </div>
+                    <div class="timeline-point"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>立即启动RWS项目</h2>
+            <p>在RWA市场爆发期、商米上市窗口期，抢占硬件级RWA技术制高点</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-primary">安排技术评估会议</a>
+                <a href="#" class="btn-secondary">下载完整提案</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>项目团队</h4>
+                    <p>项目负责人: Jeff (ONTA Network)</p>
+                    <p>技术团队: Claude AI + Jeff开发</p>
+                    <p>合作伙伴: ANext银行、新加坡餐饮连锁</p>
+                </div>
+                <div class="footer-section">
+                    <h4>关键时间点</h4>
+                    <ul>
+                        <li>本周: 商米SDK状态确认</li>
+                        <li>下周: 技术团队对接启动</li>
+                        <li>2周内: Phase 0完成决策</li>
+                        <li>3个月: 首笔RWA发行完成</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Why Now</h4>
+                    <ul>
+                        <li>RWA市场爆发期，监管友好</li>
+                        <li>商米上市窗口，需要金融科技概念</li>
+                        <li>硬件级RWA技术空白，先发优势</li>
+                        <li>ONTA+ANext+商户生态就绪</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SUNMI × RWS Project. 期待与商米团队深入讨论这个激动人心的机会！</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
