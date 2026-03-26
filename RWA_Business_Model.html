@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RWA Business Model | POS硬件信任层融资平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ff6b35;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.03"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="white" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ffffff, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.6em;
+            color: #cccccc;
+            margin-bottom: 30px;
+            max-width: 800px;
+        }
+
+        .hero .description {
+            font-size: 1.2em;
+            color: #888888;
+            margin-bottom: 40px;
+            max-width: 900px;
+            line-height: 1.7;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff6b35, #ff8c42);
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Common Styles */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3em;
+            color: #888888;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .subsection {
+            margin-bottom: 80px;
+        }
+
+        .subsection h3 {
+            font-size: 2.2em;
+            color: #ff6b35;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .subsection h4 {
+            font-size: 1.6em;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .subsection p {
+            font-size: 1.1em;
+            color: #cccccc;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #333333;
+            margin: 30px 0;
+        }
+
+        .highlight-box h4 {
+            color: #ff6b35;
+            margin-bottom: 20px;
+        }
+
+        /* Executive Summary */
+        .exec-summary {
+            background: #111111;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #333333;
+            transition: transform 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .value-card h4 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: #ff6b35;
+            display: flex;
+            align-items: center;
+        }
+
+        .value-card .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: #0a0a0a;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .stat-item {
+            background: #1a1a1a;
+            padding: 40px 30px;
+            border-radius: 15px;
+            border: 1px solid #333333;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: 700;
+            color: #ff6b35;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            color: #cccccc;
+            font-weight: 500;
+        }
+
+        /* Problem Statement */
+        .problem-section {
+            background: #111111;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin: 50px 0;
+        }
+
+        .problem-item {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 4px solid #ff6b35;
+        }
+
+        /* Solution Architecture */
+        .solution-section {
+            background: #0a0a0a;
+        }
+
+        .trust-flow {
+            background: #1a1a1a;
+            padding: 50px;
+            border-radius: 20px;
+            margin: 40px 0;
+            border: 1px solid #333333;
+        }
+
+        .flow-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .flow-step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+        }
+
+        .flow-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ff6b35;
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff6b35, #ff8c42);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            font-size: 2em;
+        }
+
+        .step-title {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .step-desc {
+            color: #cccccc;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        /* Implementation Roadmap */
+        .roadmap-section {
+            background: #111111;
+        }
+
+        .phase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .phase-card {
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #333333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phase-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b35, #ff8c42);
+        }
+
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .phase-title {
+            color: #ff6b35;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .phase-duration {
+            color: #cccccc;
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        .phase-goal {
+            color: #ffffff;
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .phase-desc {
+            color: #cccccc;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .phase-deliverables {
+            list-style: none;
+            padding: 0;
+        }
+
+        .phase-deliverables li {
+            color: #cccccc;
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .phase-deliverables li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        /* Investment Section */
+        .investment-section {
+            background: #0a0a0a;
+        }
+
+        .investment-note {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            text-align: center;
+            border: 1px solid #333333;
+        }
+
+        /* Risk Assessment */
+        .risk-section {
+            background: #111111;
+        }
+
+        .risk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .risk-card {
+            background: linear-gradient(135deg, #2a1a1a, #3a2a2a);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #444;
+        }
+
+        .risk-title {
+            color: #ff6b35;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .risk-icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .risk-desc {
+            color: #cccccc;
+            margin-bottom: 20px;
+        }
+
+        .mitigation {
+            background: #1a2a1a;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 3px solid #4CAF50;
+        }
+
+        .mitigation-title {
+            color: #4CAF50;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .mitigation-desc {
+            color: #cccccc;
+            font-size: 0.95em;
+        }
+
+        /* Competition Analysis */
+        .competition-section {
+            background: #0a0a0a;
+        }
+
+        .comparison-table {
+            background: #1a1a1a;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #333333;
+            margin: 40px 0;
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(45deg, #ff6b35, #ff8c42);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #333333;
+            color: #cccccc;
+        }
+
+        .rwa-column {
+            background: #1a2a1a;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Success Criteria */
+        .success-section {
+            background: #111111;
+        }
+
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin: 50px 0;
+        }
+
+        .criteria-card {
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #333333;
+        }
+
+        .criteria-phase {
+            color: #ff6b35;
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .criteria-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .criteria-list li {
+            color: #cccccc;
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .criteria-list li::before {
+            content: '☐';
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+            font-size: 1.2em;
+        }
+
+        /* Questions */
+        .questions-section {
+            background: #0a0a0a;
+        }
+
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .question-card {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid #ff6b35;
+        }
+
+        .question-title {
+            color: #ff6b35;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            color: #cccccc;
+            font-size: 0.95em;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #ff6b35, #ff8c42);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 3em;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.3em;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #ffffff;
+            color: #ff6b35;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 18px 40px;
+            border: 2px solid white;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #ff6b35;
+        }
+
+        /* Footer */
+        .footer {
+            background: #000000;
+            padding: 80px 0 40px 0;
+            border-top: 1px solid #333333;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            color: #ff6b35;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-section p, .footer-section li {
+            color: #cccccc;
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #333333;
+            color: #666666;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .flow-steps {
+                flex-direction: column;
+            }
+            
+            .flow-step:not(:last-child)::after {
+                content: '↓';
+                position: static;
+                display: block;
+                margin: 20px 0;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero h1 {
+                font-size: 3em;
+            }
+            
+            .section-title {
+                font-size: 2.2em;
+            }
+            
+            .nav-content {
+                padding: 0 20px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .value-grid,
+            .stats-grid,
+            .phase-grid,
+            .risk-grid,
+            .criteria-grid,
+            .questions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .comparison-table {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="logo">RWA Business Model</div>
+            <div class="nav-links">
+                <a href="#summary">摘要</a>
+                <a href="#problem">问题</a>
+                <a href="#solution">解决方案</a>
+                <a href="#roadmap">路线图</a>
+                <a href="#investment">投资</a>
+                <a href="#risk">风险</a>
+                <a href="#competition">竞争</a>
+                <a href="#success">成功标准</a>
+                <a href="#contact">联系</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="header">
+        <div class="hero">
+            <h1>RWA Business Model</h1>
+            <p class="subtitle">POS硬件信任层RWA融资平台商业模式</p>
+            <p class="description">
+                全球首个以<strong>POS硬件级数字签名</strong>为信任锚的RWA融资平台。通过硬件底层签名能力，为中小商户经营数据提供不可篡改的可信背书，最终让商户能基于真实经营数据发行RWA资产（短期债/股权分红凭证）进行融资。
+            </p>
+            <a href="#investment" class="cta-button">查看商业模式</a>
+        </div>
+    </section>
+
+    <!-- Executive Summary -->
+    <section class="section exec-summary" id="summary">
+        <div class="container">
+            <h2 class="section-title">商业模式概述</h2>
+            <p class="section-subtitle">全球首个硬件级RWA融资平台，解决中小企业融资困境</p>
+            
+            <div class="value-grid">
+                <div class="value-card">
+                    <h4><span class="emoji">🏪</span> 对商户</h4>
+                    <p>解决融资困难，基于真实经营数据获得资金，突破传统审计局限</p>
+                </div>
+                <div class="value-card">
+                    <h4><span class="emoji">🏦</span> 对金融机构</h4>
+                    <p>获得不可篡改的可信商户数据，显著降低风控成本和审计周期</p>
+                </div>
+                <div class="value-card">
+                    <h4><span class="emoji">💰</span> 对投资者</h4>
+                    <p>基于硬件级验证的真实资产，降低投资风险，提高回报透明度</p>
+                </div>
+                <div class="value-card">
+                    <h4><span class="emoji">🌍</span> 对市场</h4>
+                    <p>填补硬件级RWA信任锚的技术空白，建立行业新标准</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>项目定位</h4>
+                <p><strong>供给侧驱动项目</strong>：试点核心目的是验证技术路径和商业模式。真正的商业价值在金融不发达地区的规模化复制，解决全球中小企业融资困境。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Opportunity -->
+    <section class="section stats-section" id="problem">
+        <div class="container">
+            <h2 class="section-title">市场机遇分析</h2>
+            <p class="section-subtitle">$5.2万亿融资缺口背后的巨大商机</p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">$5.2万亿</span>
+                    <span class="stat-label">全球中小企业融资缺口</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">4000万+</span>
+                    <span class="stat-label">POS设备部署基础</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">$189亿+</span>
+                    <span class="stat-label">现有链上私人信贷市场</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">0</span>
+                    <span class="stat-label">硬件级RWA竞争对手</span>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>全球中小企业融资困境</h3>
+                <div class="problem-grid">
+                    <div class="problem-item">
+                        <h4>核心痛点</h4>
+                        <p>缺乏可信经营数据证明，传统财务报表依赖人工审计，成本高、周期长，且容易造假</p>
+                    </div>
+                    <div class="problem-item">
+                        <h4>审计局限</h4>
+                        <p>银行不信任中小企业提供的经营数据，审计成本往往高于融资收益，形成死循环</p>
+                    </div>
+                    <div class="problem-item">
+                        <h4>技术空白</h4>
+                        <p>现有RWA方案（Maple、Centrifuge、Goldfinch）主要服务机构级私人信贷，<strong>没有任何方案以POS硬件级数字签名作为信任锚</strong></p>
+                    </div>
+                    <div class="problem-item">
+                        <h4>硬件优势</h4>
+                        <p>作为全球最大的POS硬件供应商，具备独有的硬件底层数字签名能力，4000万+设备覆盖全球</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>需求验证</h3>
+                <div class="highlight-box">
+                    <h4>各方驱动力分析</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                        <div>
+                            <h5 style="color: #ff6b35; margin-bottom: 10px;">餐饮连锁（试点方）</h5>
+                            <p>新加坡4家门店，月流水约20-25万新币，有扩张欲望。愿意配合试点验证技术可行性</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #ff6b35; margin-bottom: 10px;">ANext（蚂蚁旗下银行）</h5>
+                            <p>作为支付对接方，希望获取更多商户数据，支持此项目技术验证</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #ff6b35; margin-bottom: 10px;">投资机构</h5>
+                            <p>寻求新的资产类别和投资机会，对基于真实数据的RWA资产有强烈需求</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Architecture -->
+    <section class="section solution-section" id="solution">
+        <div class="container">
+            <h2 class="section-title">解决方案架构</h2>
+            <p class="section-subtitle">全球唯一的POS硬件级数字签名RWA解决方案</p>
+            
+            <div class="subsection">
+                <h3>核心技术创新：硬件级信任锚</h3>
+                <div class="trust-flow">
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="step-icon">🏪</div>
+                            <div class="step-title">商户POS交易</div>
+                            <div class="step-desc">真实经营数据产生</div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-icon">🔒</div>
+                            <div class="step-title">硬件数字签名</div>
+                            <div class="step-desc">设备级密钥签名</div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-icon">⛓️</div>
+                            <div class="step-title">链上存证</div>
+                            <div class="step-desc">数据不可篡改</div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-icon">🏦</div>
+                            <div class="step-title">银行投资者信任</div>
+                            <div class="step-desc">RWA资产发行</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>技术差异化优势</h3>
+                <div class="value-grid">
+                    <div class="value-card">
+                        <h4><span class="emoji">🔒</span> 硬件级信任</h4>
+                        <p>设备底层签名，软件无法伪造。每笔交易在POS终端生成时即签名，建立不可篡改的信任链条。</p>
+                    </div>
+                    <div class="value-card">
+                        <h4><span class="emoji">⚡</span> 实时数据流</h4>
+                        <p>交易发生即签名，数据新鲜度最高。不依赖事后整理的财务报表，实时反映经营状况。</p>
+                    </div>
+                    <div class="value-card">
+                        <h4><span class="emoji">📊</span> 多维度验证</h4>
+                        <p>交易金额、时间戳、商户ID、设备ID、交易类型全方位认证，构建立体化的数据可信体系。</p>
+                    </div>
+                    <div class="value-card">
+                        <h4><span class="emoji">🚀</span> 规模化部署</h4>
+                        <p>基于现有4000万设备，快速覆盖全球市场。网络效应显著，边际成本递减。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>技术信任模型</h3>
+                <div class="highlight-box">
+                    <h4>硬件签名机制设计</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 20px;">
+                        <div>
+                            <h5 style="color: #ff6b35; margin-bottom: 10px;">签名单元</h5>
+                            <p>每笔交易记录在POS终端生成时即签名（待Phase 0确认具体粒度）</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #ff6b35; margin-bottom: 10px;">密钥类型</h5>
+                            <p>设备级密钥，绑定硬件唯一标识（待Phase 0确认）</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #ff6b35; margin-bottom: 10px;">数据载荷</h5>
+                            <p>交易金额、时间戳、商户ID、设备ID、交易类型</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #ff6b35; margin-bottom: 10px;">验证接口</h5>
+                            <p>REST API — 输入: 交易数据 + 签名哈希 → 输出: valid/invalid + 设备元数据 + 签名时间</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>系统架构组件</h3>
+                <div class="value-grid">
+                    <div class="value-card">
+                        <h4><span class="emoji">📡</span> 数据采集层</h4>
+                        <p>从POS硬件提取数字签名的交易数据（日流水、交易频次、客单价、营业时段等）</p>
+                    </div>
+                    <div class="value-card">
+                        <h4><span class="emoji">⚙️</span> 数据处理层</h4>
+                        <p>聚合、清洗、生成多维度经营分析。包含信用评分模型和风险评估算法。</p>
+                    </div>
+                    <div class="value-card">
+                        <h4><span class="emoji">📄</span> 报告生成层</h4>
+                        <p>生成可信经营报告（含硬件签名验证信息），格式对接金融机构信贷审批流程</p>
+                    </div>
+                    <div class="value-card">
+                        <h4><span class="emoji">🔍</span> 验证层</h4>
+                        <p>提供签名验证接口，让银行/投资方可独立验证数据真实性</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implementation Roadmap -->
+    <section class="section roadmap-section" id="roadmap">
+        <div class="container">
+            <h2 class="section-title">实施路线图</h2>
+            <p class="section-subtitle">分步走战略：12周完整实施路径，每步独立交付</p>
+            
+            <div class="phase-grid">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <div class="phase-title">Phase 0</div>
+                        <div class="phase-duration">1-2周</div>
+                    </div>
+                    <div class="phase-goal">技术可行性验证</div>
+                    <div class="phase-desc">
+                        确认硬件数字签名能力的技术可行性。这是关键的Go/No-Go决策点，决定整个项目的可行性和时间线。
+                    </div>
+                    <h4 style="color: #ff6b35; margin-bottom: 15px;">关键决策点：</h4>
+                    <ul class="phase-deliverables">
+                        <li>是否有现成的数字签名API/SDK？如果没有，愿意开发吗？时间线？</li>
+                        <li>签名机制：签的是什么（单笔交易？日批次？设备认证）？用什么密钥？</li>
+                        <li>银行对接：启动法务/商务沟通（银行集成协议通常需要8-12周）</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 15px; background: #2a1a1a; border-radius: 10px;">
+                        <strong style="color: #ff6b35;">如果Go：</strong> 进入Phase 1<br>
+                        <strong style="color: #ff6b35;">如果No-Go：</strong> 评估替代方案（软件签名+设备证书，降级但可行）
+                    </div>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <div class="phase-title">Phase 1</div>
+                        <div class="phase-duration">6-8周</div>
+                    </div>
+                    <div class="phase-goal">可信经营报告 (Trusted Business Report)</div>
+                    <div class="phase-desc">
+                        证明POS硬件签名数据在金融场景下有价值。不上链、不发币，专注验证数据的金融应用价值。
+                    </div>
+                    <h4 style="color: #ff6b35; margin-bottom: 15px;">核心组件开发：</h4>
+                    <ul class="phase-deliverables">
+                        <li>数据采集SDK/API（对接硬件）</li>
+                        <li>可信经营报告生成系统</li>
+                        <li>签名验证接口</li>
+                        <li>银行对接文档</li>
+                        <li>商户数据授权协议（法务）</li>
+                    </ul>
+                    <h4 style="color: #ff6b35; margin: 20px 0 15px 0;">试点执行：</h4>
+                    <ul class="phase-deliverables">
+                        <li>试点商户：新加坡餐饮连锁（4家门店，月流水20-25万新币）</li>
+                        <li>金融合作：银行数据价值确认</li>
+                        <li>运营验证：30天稳定数据采集与报告生成</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <div class="phase-title">Phase 2</div>
+                        <div class="phase-duration">4-6周</div>
+                    </div>
+                    <div class="phase-goal">RWA资产发行 (Token Issuance)</div>
+                    <div class="phase-desc">
+                        基于Phase 1验证的数据价值，实现链上存证和资产发行。通过新加坡持牌方完成合规框架下的RWA代币发行。
+                    </div>
+                    <h4 style="color: #ff6b35; margin-bottom: 15px;">方向性组件：</h4>
+                    <ul class="phase-deliverables">
+                        <li>链上存证 — 将硬件签名的经营数据哈希上链（链选型：MAS认可、低gas、EVM兼容优先）</li>
+                        <li>资产结构设计 — 与持牌方合作设计短期债务凭证/分红凭证结构</li>
+                        <li>发行平台 — 通过持牌方的合规框架发行RWA代币</li>
+                        <li>首轮发行 — 第一笔RWA以手动/OTC方式完成</li>
+                    </ul>
+                    <h4 style="color: #ff6b35; margin: 20px 0 15px 0;">前置条件（硬门槛）：</h4>
+                    <ul class="phase-deliverables">
+                        <li>Phase 1成功验证数据价值</li>
+                        <li>已确认的持牌合作方，具备SFA合规的资产发行框架</li>
+                        <li>硬件签名SDK稳定可用</li>
+                        <li>金融机构的法务/数据共享协议已签署</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>失败路径决策树</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div>
+                        <h5 style="color: #ff6b35; margin-bottom: 10px;">银行不认可数据价值</h5>
+                        <p>调研其他银行/金融机构需求，调整报告格式</p>
+                    </div>
+                    <div>
+                        <h5 style="color: #ff6b35; margin-bottom: 10px;">商家未获贷款但银行确认数据有价值</h5>
+                        <p>仍视为部分成功，推进Phase 2讨论</p>
+                    </div>
+                    <div>
+                        <h5 style="color: #ff6b35; margin-bottom: 10px;">技术方案调整</h5>
+                        <p>重新对齐期望，评估是否调整技术方向</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Section -->
+    <section class="section investment-section" id="investment">
+        <div class="container">
+            <h2 class="section-title">投资模型</h2>
+            <p class="section-subtitle">分阶段投资策略，控制风险，验证商业模式</p>
+            
+            <div class="investment-note">
+                <h3 style="color: #ff6b35; margin-bottom: 20px;">财务预测与投资方案</h3>
+                <p style="font-size: 1.2em; color: #cccccc;">
+                    详细的财务预测、投资金额分配、ROI分析将在独立的财务文档中提供。
+                    本商业模式文档重点阐述技术方案、市场机遇和实施路径。
+                </p>
+            </div>
+
+            <div class="subsection">
+                <h3>分批投资策略</h3>
+                <div class="highlight-box">
+                    <h4>降低决策压力，控制投资风险</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 20px;">
+                        <div>
+                            <h5 style="color: #ff6b35; margin-bottom: 15px;">第一批投资</h5>
+                            <p><strong>触发条件:</strong> 项目启动</p>
+                            <p><strong>覆盖范围:</strong> Phase 0 + Phase 1（技术验证 → 数据价值验证）</p>
+                            <p><strong>里程碑:</strong> 技术可行性确认 + 银行数据价值验证</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #ff6b35; margin-bottom: 15px;">第二批投资</h5>
+                            <p><strong>触发条件:</strong> Phase 1达成成功标准</p>
+                            <p><strong>覆盖范围:</strong> Phase 2（合规 + 审计 + 链上开发 + 发行）</p>
+                            <p><strong>里程碑:</strong> 首笔RWA发行 + 商户收到融资款</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>投资回报模型</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+                    <div class="value-card">
+                        <h4><span class="emoji">⚡</span> 短期回报 (6个月)</h4>
+                        <ul style="list-style: none; padding: 0; margin-top: 15px;">
+                            <li style="color: #cccccc; margin-bottom: 8px;">技术验证：硬件级RWA可行性证明</li>
+                            <li style="color: #cccccc; margin-bottom: 8px;">市场验证：银行对数据价值的认可</li>
+                            <li style="color: #cccccc; margin-bottom: 8px;">先发优势：建立行业技术标准</li>
+                        </ul>
+                    </div>
+                    <div class="value-card">
+                        <h4><span class="emoji">📈</span> 中期回报 (1-2年)</h4>
+                        <ul style="list-style: none; padding: 0; margin-top: 15px;">
+                            <li style="color: #cccccc; margin-bottom: 8px;">商业模式：数据服务收入模式确立</li>
+                            <li style="color: #cccccc; margin-bottom: 8px;">平台效应：多方生态网络建立</li>
+                            <li style="color: #cccccc; margin-bottom: 8px;">规模化：向其他地区复制扩展</li>
+                        </ul>
+                    </div>
+                    <div class="value-card">
+                        <h4><span class="emoji">🌍</span> 长期价值 (3-5年)</h4>
+                        <ul style="list-style: none; padding: 0; margin-top: 15px;">
+                            <li style="color: #cccccc; margin-bottom: 8px;">全球复制：东南亚、拉美等市场规模化</li>
+                            <li style="color: #cccccc; margin-bottom: 8px;">数据资产：4000万设备的经营数据价值</li>
+                            <li style="color: #cccccc; margin-bottom: 8px;">平台价值：中小企业融资基础设施</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Risk Assessment -->
+    <section class="section risk-section" id="risk">
+        <div class="container">
+            <h2 class="section-title">风险评估与缓释</h2>
+            <p class="section-subtitle">识别关键风险，建立多重保障机制</p>
+            
+            <div class="risk-grid">
+                <div class="risk-card">
+                    <div class="risk-title">
+                        <span class="risk-icon">⚠️</span>
+                        技术风险
+                    </div>
+                    <div class="risk-desc">
+                        <strong>风险描述:</strong> 硬件SDK可用性不确定，硬件签名机制可能不满足金融级安全要求
+                    </div>
+                    <div class="mitigation">
+                        <div class="mitigation-title">缓释措施</div>
+                        <div class="mitigation-desc">
+                            • Phase 0快速验证（1-2周），及时止损<br>
+                            • 软件签名+设备证书作为降级备选方案<br>
+                            • 与技术团队深度合作，确保SDK开发优先级
+                        </div>
+                    </div>
+                </div>
+
+                <div class="risk-card">
+                    <div class="risk-title">
+                        <span class="risk-icon">📋</span>
+                        合规风险
+                    </div>
+                    <div class="risk-desc">
+                        <strong>风险描述:</strong> 新加坡RWA监管要求变化，持牌方合作不确定性，MAS合规复杂度超预期
+                    </div>
+                    <div class="mitigation">
+                        <div class="mitigation-title">缓释措施</div>
+                        <div class="mitigation-desc">
+                            • 通过持牌方发行，避免自申牌照<br>
+                            • 法务工作与技术开发并行推进<br>
+                            • 预算中包含充足的合规费用缓冲
+                        </div>
+                    </div>
+                </div>
+
+                <div class="risk-card">
+                    <div class="risk-title">
+                        <span class="risk-icon">🏪</span>
+                        市场风险
+                    </div>
+                    <div class="risk-desc">
+                        <strong>风险描述:</strong> 试点商户配合度变化，银行政策调整，融资需求不如预期
+                    </div>
+                    <div class="mitigation">
+                        <div class="mitigation-title">缓释措施</div>
+                        <div class="mitigation-desc">
+                            • 已确认的合作关系和信任基础<br>
+                            • 数据授权协议法务保障<br>
+                            • 多家银行备选方案
+                        </div>
+                    </div>
+                </div>
+
+                <div class="risk-card">
+                    <div class="risk-title">
+                        <span class="risk-icon">⏰</span>
+                        时间风险
+                    </div>
+                    <div class="risk-desc">
+                        <strong>风险描述:</strong> 项目交付时间压力，市场窗口期变化
+                    </div>
+                    <div class="mitigation">
+                        <div class="mitigation-title">缓释措施</div>
+                        <div class="mitigation-desc">
+                            • 分步交付，每阶段独立价值<br>
+                            • Phase 1即可提供技术验证价值<br>
+                            • 灵活调整项目优先级和范围
+                        </div>
+                    </div>
+                </div>
+
+                <div class="risk-card">
+                    <div class="risk-title">
+                        <span class="risk-icon">💰</span>
+                        财务风险
+                    </div>
+                    <div class="risk-desc">
+                        <strong>风险描述:</strong> 合规费用超预期，持牌方收费标准变化，开发复杂度增加
+                    </div>
+                    <div class="mitigation">
+                        <div class="mitigation-title">缓释措施</div>
+                        <div class="mitigation-desc">
+                            • 分批投资策略，控制单次风险敞口<br>
+                            • 预算包含应急储备<br>
+                            • 与多家持牌方询价，获得价格透明度
+                        </div>
+                    </div>
+                </div>
+
+                <div class="risk-card">
+                    <div class="risk-title">
+                        <span class="risk-icon">🔒</span>
+                        技术实施风险
+                    </div>
+                    <div class="risk-desc">
+                        <strong>风险描述:</strong> 密钥管理复杂度，设备更换场景下数据连续性，系统安全性要求
+                    </div>
+                    <div class="mitigation">
+                        <div class="mitigation-title">缓释措施</div>
+                        <div class="mitigation-desc">
+                            • 智能合约专业审计，多家机构交叉验证<br>
+                            • 设备密钥生命周期管理预案<br>
+                            • 分层安全架构，多重备份机制
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>整体风险控制策略</h4>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 20px;">
+                    <div>
+                        <h5 style="color: #ff6b35; margin-bottom: 10px;">分阶段投资</h5>
+                        <p>每个Phase有明确的Go/No-Go决策点，降低整体风险暴露</p>
+                    </div>
+                    <div>
+                        <h5 style="color: #ff6b35; margin-bottom: 10px;">并行推进</h5>
+                        <p>技术开发与合规工作同步进行，缩短关键路径时间</p>
+                    </div>
+                    <div>
+                        <h5 style="color: #ff6b35; margin-bottom: 10px;">降级预案</h5>
+                        <p>每个关键环节都有备选方案，确保项目可持续推进</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competition Analysis -->
+    <section class="section competition-section" id="competition">
+        <div class="container">
+            <h2 class="section-title">竞争优势分析</h2>
+            <p class="section-subtitle">硬件级RWA的独特技术护城河</p>
+            
+            <div class="subsection">
+                <h3>现有RWA方案对比</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>方案</th>
+                                <th>信任锚</th>
+                                <th>数据来源</th>
+                                <th>目标市场</th>
+                                <th>技术护城河</th>
+                                <th>市场规模</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="rwa-column">
+                                <td><strong>RWA Business Model</strong></td>
+                                <td><strong>POS硬件数字签名</strong></td>
+                                <td><strong>实时交易数据</strong></td>
+                                <td><strong>中小企业</strong></td>
+                                <td><strong>硬件级不可伪造</strong></td>
+                                <td><strong>$5.2万亿</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Maple Finance</td>
+                                <td>机构担保</td>
+                                <td>财务报表</td>
+                                <td>机构借贷</td>
+                                <td>资金池管理</td>
+                                <td>$189亿+</td>
+                            </tr>
+                            <tr>
+                                <td>Centrifuge</td>
+                                <td>资产证明</td>
+                                <td>发票、合同</td>
+                                <td>供应链金融</td>
+                                <td>多链兼容</td>
+                                <td>供应链市场</td>
+                            </tr>
+                            <tr>
+                                <td>Goldfinch</td>
+                                <td>社区验证</td>
+                                <td>第三方审计</td>
+                                <td>新兴市场</td>
+                                <td>去中心化治理</td>
+                                <td>新兴市场</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>核心差异化优势</h3>
+                <div class="value-grid">
+                    <div class="value-card">
+                        <h4><span class="emoji">🔒</span> 技术独特性</h4>
+                        <p><strong>全球唯一的POS硬件级数字签名信任锚</strong><br>
+                        现有RWA方案无法提供硬件级的数据不可篡改性，这是独特的技术护城河。</p>
+                    </div>
+                    <div class="value-card">
+                        <h4><span class="emoji">📊</span> 数据新鲜度</h4>
+                        <p><strong>实时交易数据 vs 事后财务报表</strong><br>
+                        传统方案依赖季度/年度财务报表，本方案提供实时交易级数据，信息时效性显著提升。</p>
+                    </div>
+                    <div class="value-card">
+                        <h4><span class="emoji">🏪</span> 市场定位</h4>
+                        <p><strong>中小企业 vs 机构客户</strong><br>
+                        现有方案主要服务机构级客户，本方案专注于长尾的中小企业市场，市场空间更大。</p>
+                    </div>
+                    <div class="value-card">
+                        <h4><span class="emoji">🚀</span> 规模化优势</h4>
+                        <p><strong>4000万设备基础</strong><br>
+                        基于现有设备网络，可快速规模化部署，网络效应显著。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>市场时机分析</h3>
+                <div class="highlight-box">
+                    <h4>Why Now - 最佳窗口期</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 20px;">
+                        <div>
+                            <h5 style="color: #ff6b35; margin-bottom: 10px;">RWA市场爆发期</h5>
+                            <p>监管环境日益友好，技术标准日趋成熟，$189亿+活跃资产证明市场需求</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #ff6b35; margin-bottom: 10px;">技术空白期</h5>
+                            <p>硬件级RWA无其他竞争对手，先发优势明显，可建立技术标准</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #ff6b35; margin-bottom: 10px;">中小企业融资需求</h5>
+                            <p>全球$5.2万亿融资缺口，传统金融无法有效覆盖</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #ff6b35; margin-bottom: 10px;">生态就绪</h5>
+                            <p>支付+银行+商户全链条配齐，减少外部依赖风险</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>护城河建立</h3>
+                <div class="value-grid">
+                    <div class="value-card">
+                        <h4><span class="emoji">🛡️</span> 技术壁垒</h4>
+                        <p>硬件签名机制、密钥管理、数据验证算法形成专利技术组合，竞争对手难以绕过</p>
+                    </div>
+                    <div class="value-card">
+                        <h4><span class="emoji">🌐</span> 网络效应</h4>
+                        <p>接入设备越多，数据价值越高；参与银行越多，商户选择越丰富，形成正向循环</p>
+                    </div>
+                    <div class="value-card">
+                        <h4><span class="emoji">📋</span> 标准制定</h4>
+                        <p>先发优势建立行业标准，后来者需要兼容协议，增强生态粘性</p>
+                    </div>
+                    <div class="value-card">
+                        <h4><span class="emoji">💼</span> 生态绑定</h4>
+                        <p>与硬件深度集成，替换成本高昂，形成天然的转换壁垒</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Criteria -->
+    <section class="section success-section" id="success">
+        <div class="container">
+            <h2 class="section-title">成功标准</h2>
+            <p class="section-subtitle">明确的里程碑与可衡量的交付目标</p>
+            
+            <div class="criteria-grid">
+                <div class="criteria-card">
+                    <div class="criteria-phase">Phase 0: 技术可行性</div>
+                    <ul class="criteria-list">
+                        <li>硬件数字签名SDK技术评估完成</li>
+                        <li>签名机制确认（粒度、密钥类型、标准）</li>
+                        <li>Go/No-Go决策：SDK可用且满足金融级安全要求</li>
+                        <li>银行对接启动，法务协议开始推进</li>
+                    </ul>
+                </div>
+
+                <div class="criteria-card">
+                    <div class="criteria-phase">Phase 1: 数据价值验证</div>
+                    <ul class="criteria-list">
+                        <li>餐饮连锁通过可信经营报告成功获得银行贷款</li>
+                        <li>银行书面确认硬件签名数据对信贷决策有价值</li>
+                        <li>技术方案确认可作为RWA基础</li>
+                        <li>数据采集系统稳定运行30天+</li>
+                        <li>可信经营报告系统+签名验证API部署到生产环境</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 15px; background: #2a1a1a; border-radius: 10px;">
+                        <strong style="color: #ff6b35;">降级标准：</strong> 如银行法务协议未在第8周前签署，降级为"银行书面确认数据价值"
+                    </div>
+                </div>
+
+                <div class="criteria-card">
+                    <div class="criteria-phase">Phase 2: RWA资产发行</div>
+                    <ul class="criteria-list">
+                        <li>至少1笔RWA资产成功发行</li>
+                        <li>至少1位投资者购买</li>
+                        <li>商家实际收到融资款项</li>
+                        <li>合规方确认全流程合规</li>
+                        <li>链上存证系统+RWA代币合约+首笔发行记录</li>
+                    </ul>
+                </div>
+
+                <div class="criteria-card">
+                    <div class="criteria-phase">项目整体成功</div>
+                    <ul class="criteria-list">
+                        <li>获得完整的硬件级RWA案例和技术验证</li>
+                        <li>技术方案可复制到其他地区和商户</li>
+                        <li>建立商户-银行-投资者的完整生态闭环</li>
+                        <li>验证硬件级数字签名在金融场景的商业价值</li>
+                        <li>为规模化复制奠定技术和合规基础</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>成功标准设计原则</h4>
+                <p>Phase 1的成功标准专门设计了降级策略：即使商户未获得贷款，只要银行确认硬件签名数据价值，仍然是有意义的validation。这个降级策略很实用——即使贷款未成功，银行确认数据价值仍然是valuable的验证，可以为Phase 2提供坚实基础。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Open Questions -->
+    <section class="section questions-section">
+        <div class="container">
+            <h2 class="section-title">关键待确认问题</h2>
+            <p class="section-subtitle">项目启动前需要明确的核心问题</p>
+            
+            <div class="questions-grid">
+                <div class="question-card">
+                    <div class="question-title">1. 硬件SDK状态</div>
+                    <div class="question-text">硬件数字签名API/SDK是否已有？还是需要开发？成熟度如何？这是Phase 0的关键确认点。</div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-title">2. 数据维度范围</div>
+                    <div class="question-text">除了交易流水，POS硬件还能签名哪些数据？（库存、员工打卡、供应链支付等）扩展数据维度的可能性。</div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-title">3. 银行对接要求</div>
+                    <div class="question-text">银行是否有明确的API或数据格式要求？信贷审批流程是什么？需要哪些特定字段？</div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-title">4. 持牌方确认</div>
+                    <div class="question-text">已经确定了哪家持牌合作方？他们的合规框架支持什么类型的资产发行？费用结构如何？</div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-title">5. 项目时间线</div>
+                    <div class="question-text">项目的关键时间节点？这决定了实施节奏和里程碑安排的优先级。</div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-title">6. 知识产权归属</div>
+                    <div class="question-text">各方的IP归属如何划分？技术方案的专利申请和商业化权利分配。</div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-title">7. RWA资产定价</div>
+                    <div class="question-text">Phase 2的RWA资产如何定价？利率/分红率参考什么基准？投资者预期回报率设定。</div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-title">8. 设备密钥管理</div>
+                    <div class="question-text">如何管理设备密钥生命周期？设备更换/密钥吊销场景下数据连续性如何保障？</div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-title">9. 数据采集架构</div>
+                    <div class="question-text">POS数据是推送（设备主动上报）、拉取（服务器定时拉取）、还是通过云API中转？三种方式开发量差异大。</div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>关键行动建议</h4>
+                <p><strong>下一步行动：</strong> 确认硬件数字签名SDK目前的状态——是已有API还是需要开发？这决定了Phase 1的可行性和时间线。没有这个SDK，后面一切都是空中楼阁。同时，明确项目的关键时间节点，倒推实施节奏。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>启动RWA商业模式验证</h2>
+            <p>在RWA市场爆发期，抢占硬件级RWA技术制高点。建议立即启动Phase 0技术评估，在2-4周内完成可行性确认，为后续商业化奠定技术基础。</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-primary">安排技术可行性评估</a>
+                <a href="#" class="btn-secondary">讨论项目时间线</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>项目团队</h4>
+                    <p>项目负责人: Jeff (ONTA Network)</p>
+                    <p>合作伙伴: ANext银行、新加坡餐饮连锁</p>
+                    <p>技术咨询: 智能合约审计机构</p>
+                    <p>法务支持: 新加坡金融法律顾问</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>关键时间节点</h4>
+                    <ul>
+                        <li>第1周: 技术可行性确认会议</li>
+                        <li>第2周: 技术团队对接启动</li>
+                        <li>2周内: Phase 0完成决策</li>
+                        <li>8周内: Phase 1数据价值验证</li>
+                        <li>12周内: 首笔RWA发行完成</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Why Now - 时机分析</h4>
+                    <ul>
+                        <li>RWA市场爆发期，监管环境友好</li>
+                        <li>硬件级RWA技术空白，先发优势</li>
+                        <li>中小企业融资需求巨大</li>
+                        <li>支付+银行+商户生态就绪</li>
+                        <li>新加坡政策环境支持代币化RWA</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 RWA Business Model. 期待讨论这个创新的商业机会！</p>
+                <p style="margin-top: 10px;">完整技术架构 | 详细实施路径 | 全面风险评估 | 明确成功标准</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
